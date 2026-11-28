@@ -45,6 +45,40 @@ def transform_with_leace(feature_values: np.ndarray, eraser: LeaceEraser) -> np.
     return transformed_values.cpu().numpy()
 
 
+def leace_components(feature_values: np.ndarray, eraser: LeaceEraser) -> np.ndarray:
+    transformed_values = transform_with_leace(feature_values, eraser)
+    return np.asarray(feature_values, dtype=np.float64) - transformed_values
+
+
+def component_prototypes(
+    component_values: np.ndarray,
+    prototype_indices: np.ndarray,
+    prototype_labels: np.ndarray,
+    class_count: int,
+) -> np.ndarray:
+    if len(prototype_indices) != len(prototype_labels):
+        raise ValueError("Prototype labels must align with prototype sessions")
+    prototype_values = component_values[prototype_indices]
+    class_values = [
+        prototype_values[prototype_labels == class_id]
+        for class_id in range(class_count)
+    ]
+    if any(len(values) == 0 for values in class_values):
+        raise ValueError("Every style must have at least one prototype session")
+    prototypes = np.stack([values.mean(axis=0) for values in class_values])
+    if not np.isfinite(prototypes).all():
+        raise ValueError("Every component prototype must be finite")
+    return prototypes
+
+
+def orthogonal_components(
+    feature_values: np.ndarray,
+    eraser: OrthogonalEraser,
+) -> np.ndarray:
+    centered_values = np.asarray(feature_values, dtype=np.float64) - eraser.center
+    return centered_values @ eraser.directions.T @ eraser.directions
+
+
 def random_rank_eraser(
     fitting_mean: np.ndarray,
     residual_width: int,

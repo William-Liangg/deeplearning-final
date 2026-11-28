@@ -1,0 +1,4622 @@
+{
+  "question": "Does replacing the LEACE-identified opponent-style component move next-action predictions toward the replacement style's behavior?",
+  "inputs": {
+    "checkpoint": {
+      "path": "training/checkpoints/seed0/step_008439.pt",
+      "sha256": "194cc085b42d5f0afbf7780a6ed0a93eec13bed8c00278aa5a5b12d1c457e3af",
+      "step": 8439,
+      "epoch": 3.0
+    },
+    "tokens": "data/full/val_tokens.npy",
+    "styles": "data/full/val_styles.npy",
+    "vocabulary": "data/full/vocab.json"
+  },
+  "experiment": {
+    "sessions": 10000,
+    "outer_fitting_sessions": 7000,
+    "prototype_sessions": 3497,
+    "behavior_reference_sessions": 3503,
+    "test_sessions": 3000,
+    "activation_hook": "blocks.4.hook_resid_post",
+    "target": "first opponent action after hand 20",
+    "style_names": [
+      "tight",
+      "loose",
+      "bluffer",
+      "random"
+    ],
+    "situations": [
+      "opponent_first",
+      "after_hero_call",
+      "after_hero_raise"
+    ],
+    "outer_split_seed": 0,
+    "inner_split_seed": 30,
+    "shuffle_seed": 31,
+    "random_control_seeds": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "bootstrap_seed": 42,
+    "bootstrap_repetitions": 1000,
+    "batch_size": 64,
+    "device": "cpu"
+  },
+  "cell_counts": {
+    "prototype": [
+      {
+        "style": "tight",
+        "situation": "opponent_first",
+        "sessions": 549
+      },
+      {
+        "style": "tight",
+        "situation": "after_hero_call",
+        "sessions": 167
+      },
+      {
+        "style": "tight",
+        "situation": "after_hero_raise",
+        "sessions": 146
+      },
+      {
+        "style": "loose",
+        "situation": "opponent_first",
+        "sessions": 566
+      },
+      {
+        "style": "loose",
+        "situation": "after_hero_call",
+        "sessions": 167
+      },
+      {
+        "style": "loose",
+        "situation": "after_hero_raise",
+        "sessions": 147
+      },
+      {
+        "style": "bluffer",
+        "situation": "opponent_first",
+        "sessions": 580
+      },
+      {
+        "style": "bluffer",
+        "situation": "after_hero_call",
+        "sessions": 167
+      },
+      {
+        "style": "bluffer",
+        "situation": "after_hero_raise",
+        "sessions": 146
+      },
+      {
+        "style": "random",
+        "situation": "opponent_first",
+        "sessions": 555
+      },
+      {
+        "style": "random",
+        "situation": "after_hero_call",
+        "sessions": 165
+      },
+      {
+        "style": "random",
+        "situation": "after_hero_raise",
+        "sessions": 142
+      }
+    ],
+    "behavior_reference": [
+      {
+        "style": "tight",
+        "situation": "opponent_first",
+        "sessions": 550
+      },
+      {
+        "style": "tight",
+        "situation": "after_hero_call",
+        "sessions": 167
+      },
+      {
+        "style": "tight",
+        "situation": "after_hero_raise",
+        "sessions": 146
+      },
+      {
+        "style": "loose",
+        "situation": "opponent_first",
+        "sessions": 566
+      },
+      {
+        "style": "loose",
+        "situation": "after_hero_call",
+        "sessions": 168
+      },
+      {
+        "style": "loose",
+        "situation": "after_hero_raise",
+        "sessions": 147
+      },
+      {
+        "style": "bluffer",
+        "situation": "opponent_first",
+        "sessions": 580
+      },
+      {
+        "style": "bluffer",
+        "situation": "after_hero_call",
+        "sessions": 168
+      },
+      {
+        "style": "bluffer",
+        "situation": "after_hero_raise",
+        "sessions": 147
+      },
+      {
+        "style": "random",
+        "situation": "opponent_first",
+        "sessions": 556
+      },
+      {
+        "style": "random",
+        "situation": "after_hero_call",
+        "sessions": 166
+      },
+      {
+        "style": "random",
+        "situation": "after_hero_raise",
+        "sessions": 142
+      }
+    ],
+    "test": [
+      {
+        "style": "tight",
+        "situation": "opponent_first",
+        "sessions": 467
+      },
+      {
+        "style": "tight",
+        "situation": "after_hero_call",
+        "sessions": 145
+      },
+      {
+        "style": "tight",
+        "situation": "after_hero_raise",
+        "sessions": 127
+      },
+      {
+        "style": "loose",
+        "situation": "opponent_first",
+        "sessions": 492
+      },
+      {
+        "style": "loose",
+        "situation": "after_hero_call",
+        "sessions": 143
+      },
+      {
+        "style": "loose",
+        "situation": "after_hero_raise",
+        "sessions": 120
+      },
+      {
+        "style": "bluffer",
+        "situation": "opponent_first",
+        "sessions": 506
+      },
+      {
+        "style": "bluffer",
+        "situation": "after_hero_call",
+        "sessions": 133
+      },
+      {
+        "style": "bluffer",
+        "situation": "after_hero_raise",
+        "sessions": 127
+      },
+      {
+        "style": "random",
+        "situation": "opponent_first",
+        "sessions": 470
+      },
+      {
+        "style": "random",
+        "situation": "after_hero_call",
+        "sessions": 150
+      },
+      {
+        "style": "random",
+        "situation": "after_hero_raise",
+        "sessions": 120
+      }
+    ]
+  },
+  "behavior_reference": {
+    "counts": [
+      [
+        [
+          424,
+          0,
+          46,
+          80
+        ],
+        [
+          0,
+          144,
+          0,
+          23
+        ],
+        [
+          116,
+          0,
+          13,
+          17
+        ]
+      ],
+      [
+        [
+          69,
+          0,
+          378,
+          119
+        ],
+        [
+          0,
+          130,
+          0,
+          38
+        ],
+        [
+          18,
+          0,
+          92,
+          37
+        ]
+      ],
+      [
+        [
+          199,
+          0,
+          99,
+          282
+        ],
+        [
+          0,
+          89,
+          0,
+          79
+        ],
+        [
+          57,
+          0,
+          26,
+          64
+        ]
+      ],
+      [
+        [
+          184,
+          0,
+          192,
+          180
+        ],
+        [
+          47,
+          60,
+          0,
+          59
+        ],
+        [
+          46,
+          0,
+          44,
+          52
+        ]
+      ]
+    ],
+    "distributions": [
+      [
+        [
+          0.7709090909090909,
+          0.0,
+          0.08363636363636363,
+          0.14545454545454545
+        ],
+        [
+          0.0,
+          0.8622754491017964,
+          0.0,
+          0.1377245508982036
+        ],
+        [
+          0.7945205479452054,
+          0.0,
+          0.08904109589041095,
+          0.11643835616438356
+        ]
+      ],
+      [
+        [
+          0.12190812720848057,
+          0.0,
+          0.6678445229681979,
+          0.21024734982332155
+        ],
+        [
+          0.0,
+          0.7738095238095238,
+          0.0,
+          0.2261904761904762
+        ],
+        [
+          0.12244897959183673,
+          0.0,
+          0.6258503401360545,
+          0.25170068027210885
+        ]
+      ],
+      [
+        [
+          0.3431034482758621,
+          0.0,
+          0.1706896551724138,
+          0.4862068965517241
+        ],
+        [
+          0.0,
+          0.5297619047619048,
+          0.0,
+          0.47023809523809523
+        ],
+        [
+          0.3877551020408163,
+          0.0,
+          0.17687074829931973,
+          0.43537414965986393
+        ]
+      ],
+      [
+        [
+          0.33093525179856115,
+          0.0,
+          0.34532374100719426,
+          0.3237410071942446
+        ],
+        [
+          0.28313253012048195,
+          0.3614457831325301,
+          0.0,
+          0.35542168674698793
+        ],
+        [
+          0.323943661971831,
+          0.0,
+          0.30985915492957744,
+          0.36619718309859156
+        ]
+      ]
+    ]
+  },
+  "conditions": {
+    "true_global_style_patch": {
+      "fitting_mean_squared_change": 10.532846759001906,
+      "untouched_macro_target_cross_entropy": 1.4257383211459547,
+      "patched_macro_target_cross_entropy": 1.0352816368603905,
+      "primary_macro_target_cross_entropy_improvement": {
+        "mean": 0.390456684285564,
+        "confidence_level": 0.95,
+        "lower_bound": 0.38524248707042386,
+        "upper_bound": 0.39493191498709446,
+        "repetitions": 1000
+      },
+      "by_situation": [
+        {
+          "situation": "opponent_first",
+          "mean": 0.38046444704688565
+        },
+        {
+          "situation": "after_hero_call",
+          "mean": 0.3853910621124368
+        },
+        {
+          "situation": "after_hero_raise",
+          "mean": 0.4055145436973695
+        }
+      ],
+      "by_ordered_pair": [
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "mean": 0.7047459090192701
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "mean": 0.3483738116419584
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "mean": 0.31876810390088695
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "mean": 0.7319113705673748
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "mean": 0.3547313058247072
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "mean": 0.6449756926354683
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "mean": 0.32352065013341813
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "mean": 0.41753388023881266
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "mean": 0.23649115587477323
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "mean": 0.21036230241236764
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "mean": 0.3263748094108143
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "mean": 0.06769121976691639
+        }
+      ],
+      "all_cells": [
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "situation": "opponent_first",
+          "mean": 1.0284913897916264
+        },
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "situation": "after_hero_call",
+          "mean": 0.054805088469374486
+        },
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "situation": "after_hero_raise",
+          "mean": 1.0309412487968095
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "situation": "opponent_first",
+          "mean": 0.37423003743178623
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "situation": "after_hero_call",
+          "mean": 0.34847902097519656
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "situation": "after_hero_raise",
+          "mean": 0.32241237651889243
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "situation": "opponent_first",
+          "mean": 0.24654969054218528
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "situation": "after_hero_call",
+          "mean": 0.3758092287714034
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "situation": "after_hero_raise",
+          "mean": 0.33394539238907217
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "situation": "opponent_first",
+          "mean": 0.9954166714475863
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "situation": "after_hero_call",
+          "mean": -0.005402587943666202
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "situation": "after_hero_raise",
+          "mean": 1.2057200281982043
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "situation": "opponent_first",
+          "mean": 0.3955251433299812
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "situation": "after_hero_call",
+          "mean": 0.17791049681202378
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "situation": "after_hero_raise",
+          "mean": 0.4907582773321166
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "situation": "opponent_first",
+          "mean": 0.23103287494479757
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "situation": "after_hero_call",
+          "mean": 1.5349350382008546
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "situation": "after_hero_raise",
+          "mean": 0.16895916476075268
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "situation": "opponent_first",
+          "mean": 0.37506722720423524
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "situation": "after_hero_call",
+          "mean": 0.20402493032764257
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "situation": "after_hero_raise",
+          "mean": 0.3914697928683766
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "situation": "opponent_first",
+          "mean": 0.5396634860626311
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "situation": "after_hero_call",
+          "mean": 0.13934531986303283
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "situation": "after_hero_raise",
+          "mean": 0.5735928347907738
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "situation": "opponent_first",
+          "mean": 0.041167455707565186
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "situation": "after_hero_call",
+          "mean": 0.6708138189087811
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "situation": "after_hero_raise",
+          "mean": -0.002507806992026626
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "situation": "opponent_first",
+          "mean": 0.11345185807894013
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "situation": "after_hero_call",
+          "mean": 0.3395832820873012
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "situation": "after_hero_raise",
+          "mean": 0.1780517670708616
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "situation": "opponent_first",
+          "mean": 0.23828140463117167
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "situation": "after_hero_call",
+          "mean": 0.5232073924081724
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "situation": "after_hero_raise",
+          "mean": 0.21763563119309898
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "situation": "opponent_first",
+          "mean": -0.013303874609878386
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "situation": "after_hero_call",
+          "mean": 0.26118171646912486
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "situation": "after_hero_raise",
+          "mean": -0.0448041825584973
+        }
+      ],
+      "action_probability_changes": [
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": -0.449375301704546,
+            "O:check": 1.2801581914334557e-05,
+            "O:call": 0.34936807857269175,
+            "O:raise": 0.09999442154993973
+          }
+        },
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": -0.0006043719971342164,
+            "O:check": -0.05401938231105843,
+            "O:call": 0.0005860131093951948,
+            "O:raise": 0.05403774119879746
+          }
+        },
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": -0.6300325278977853,
+            "O:check": -7.932273016575645e-06,
+            "O:call": 0.5667992030993937,
+            "O:raise": 0.06324125707140837
+          }
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": -0.23877917255431794,
+            "O:check": 7.71166426663419e-06,
+            "O:call": 0.05682850441262434,
+            "O:raise": 0.1819429564774267
+          }
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": -0.0003832330848207475,
+            "O:check": -0.19593515585403196,
+            "O:call": 6.029173480255304e-05,
+            "O:raise": 0.19625809720405027
+          }
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": -0.3752208973775479,
+            "O:check": 1.1903975222293577e-05,
+            "O:call": 0.09978250046697587,
+            "O:raise": 0.27542649293534993
+          }
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": -0.12786229562380608,
+            "O:check": -9.57832409391541e-06,
+            "O:call": 0.04404176764967912,
+            "O:raise": 0.08383010629822094
+          }
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": 0.0016110755945971814,
+            "O:check": -0.24764582995702383,
+            "O:call": 0.00012558005276796507,
+            "O:raise": 0.24590917430965867
+          }
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": -0.23046080004236547,
+            "O:check": -7.54470336605361e-06,
+            "O:call": 0.08031863345128208,
+            "O:raise": 0.15014971129444946
+          }
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": 0.33870792766740054,
+            "O:check": 2.8949631049063674e-06,
+            "O:call": -0.34294389061932934,
+            "O:raise": 0.004233067988823993
+          }
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": 0.003694068896418918,
+            "O:check": -0.017136119004753557,
+            "O:call": -5.9165243197609675e-05,
+            "O:raise": 0.01350121535153225
+          }
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": 0.5815838876530672,
+            "O:check": 1.435384020214151e-05,
+            "O:call": -0.5240556754024337,
+            "O:raise": -0.05754256609083568
+          }
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": 0.12167743039325388,
+            "O:check": 1.0078466864900071e-06,
+            "O:call": -0.25855429319409984,
+            "O:raise": 0.1368758549541593
+          }
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": 0.0005932554294666368,
+            "O:check": -0.1815462262735317,
+            "O:call": -5.47849172069574e-05,
+            "O:raise": 0.181007755761272
+          }
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": 0.2605341585640859,
+            "O:check": 2.146034946115973e-05,
+            "O:call": -0.42571002541669645,
+            "O:raise": 0.16515440650314914
+          }
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": 0.2163907439061502,
+            "O:check": -1.2936716765338977e-05,
+            "O:call": -0.2715447719127785,
+            "O:raise": 0.05516696472339385
+          }
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": 0.005800318525599523,
+            "O:check": -0.23140740757429587,
+            "O:call": -4.3170102089926995e-05,
+            "O:raise": 0.2256502591507864
+          }
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": 0.39605335762398763,
+            "O:check": -2.650357274621176e-06,
+            "O:call": -0.44366422202109235,
+            "O:raise": 0.04761351475437951
+          }
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": 0.2574035146877739,
+            "O:check": 1.5102948088725674e-06,
+            "O:call": -0.041070296058408846,
+            "O:raise": -0.21633472892417346
+          }
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": 0.0033810008148417335,
+            "O:check": 0.19271785561859003,
+            "O:call": -1.7068935705733257e-05,
+            "O:raise": -0.1960817874977261
+          }
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": 0.31821560768074153,
+            "O:check": -8.813845270534593e-06,
+            "O:call": -0.05798589590603501,
+            "O:raise": -0.2602208979294361
+          }
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": -0.13482069028643417,
+            "O:check": 4.454080852463899e-06,
+            "O:call": 0.2757681253193313,
+            "O:raise": -0.14095188911374973
+          }
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": -0.0006896744580741226,
+            "O:check": 0.22617857443433573,
+            "O:call": 0.00037248077508152014,
+            "O:raise": -0.22586138075134318
+          }
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": -0.23954068375935608,
+            "O:check": -3.2021571094331944e-05,
+            "O:call": 0.46089338751784914,
+            "O:raise": -0.22132068218739878
+          }
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": 0.12032497781551998,
+            "O:check": -1.739794782015106e-05,
+            "O:call": 0.0024011136298430305,
+            "O:raise": -0.1227086934975428
+          }
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": 0.006218554263015947,
+            "O:check": -0.041560614544108775,
+            "O:call": 4.1642570367961525e-05,
+            "O:raise": 0.03530041771072489
+          }
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": 0.13942887937164955,
+            "O:check": -2.7688868170386665e-05,
+            "O:call": 0.001832887469211113,
+            "O:raise": -0.1412340779726902
+          }
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": 0.05887966030839223,
+            "O:check": 2.4614404498115702e-05,
+            "O:call": -0.016959121517841947,
+            "O:raise": -0.04194515319504844
+          }
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": -0.09066934878047514,
+            "O:check": 0.19316954532644615,
+            "O:call": -0.0001271772175047501,
+            "O:raise": -0.10237301932846614
+          }
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": 0.09472503483617896,
+            "O:check": 3.028874937496522e-05,
+            "O:call": -0.037149991427403835,
+            "O:raise": -0.05760533215815005
+          }
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": -0.18126792251103324,
+            "O:check": 1.9642499433328477e-05,
+            "O:call": 0.2357770727369109,
+            "O:raise": -0.05452879272531075
+          }
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": -0.30423607346401565,
+            "O:check": 0.37187560540150216,
+            "O:call": 0.00022728156117542305,
+            "O:raise": -0.06786681349866186
+          }
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": -0.2203097949188668,
+            "O:check": 1.1652827409621894e-05,
+            "O:call": 0.32469809791592685,
+            "O:raise": -0.10439995582446983
+          }
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "situation": "opponent_first",
+          "probability_changes": {
+            "O:fold": -0.09205979771240759,
+            "O:check": 1.622511647738451e-05,
+            "O:call": -0.00870894175114105,
+            "O:raise": 0.10075251434707118
+          }
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "situation": "after_hero_call",
+          "probability_changes": {
+            "O:fold": -0.19719858007653618,
+            "O:check": 0.14139106285417286,
+            "O:call": -9.166871292930168e-05,
+            "O:raise": 0.05589918593529263
+          }
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "situation": "after_hero_raise",
+          "probability_changes": {
+            "O:fold": -0.09759999572171713,
+            "O:check": 2.6544685557406327e-05,
+            "O:call": -0.01770545746480658,
+            "O:raise": 0.11527890850096621
+          }
+        }
+      ]
+    },
+    "shuffled_label_patch": {
+      "matching_fitting_mean_squared_change": 10.532846759001906,
+      "displacement_scale": 1.5954099003243403,
+      "primary_macro_target_cross_entropy_improvement": {
+        "mean": 0.2667295079896661,
+        "confidence_level": 0.95,
+        "lower_bound": 0.2609199457978026,
+        "upper_bound": 0.2727908766476638,
+        "repetitions": 1000
+      },
+      "by_situation": [
+        {
+          "situation": "opponent_first",
+          "mean": 0.2788632597093023
+        },
+        {
+          "situation": "after_hero_call",
+          "mean": 0.26381684525480914
+        },
+        {
+          "situation": "after_hero_raise",
+          "mean": 0.25750841900488697
+        }
+      ],
+      "by_ordered_pair": [
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "mean": 0.5267946872072989
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "mean": 0.3145463071110421
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "mean": 0.1935455950170488
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "mean": 0.6683520919818123
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "mean": 0.3197250166701043
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "mean": 0.5639271927286053
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "mean": 0.1792185794830666
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "mean": 0.13079067384780677
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "mean": 0.09942749935238199
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "mean": -0.01630090561820774
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "mean": 0.19712971064909554
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "mean": 0.02359764744593856
+        }
+      ],
+      "all_cells": [
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "situation": "opponent_first",
+          "mean": 0.6942413004194246
+        },
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "situation": "after_hero_call",
+          "mean": 0.00956376593515556
+        },
+        {
+          "source_style": "tight",
+          "target_style": "loose",
+          "situation": "after_hero_raise",
+          "mean": 0.876578995267317
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "situation": "opponent_first",
+          "mean": 0.37904324268463563
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "situation": "after_hero_call",
+          "mean": 0.3707685900997576
+        },
+        {
+          "source_style": "tight",
+          "target_style": "bluffer",
+          "situation": "after_hero_raise",
+          "mean": 0.19382708854873296
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "situation": "opponent_first",
+          "mean": 0.4208314195318617
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "situation": "after_hero_call",
+          "mean": -0.21246131783698458
+        },
+        {
+          "source_style": "tight",
+          "target_style": "random",
+          "situation": "after_hero_raise",
+          "mean": 0.3722666833562692
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "situation": "opponent_first",
+          "mean": 0.9445155343257978
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "situation": "after_hero_call",
+          "mean": -0.09824964670063525
+        },
+        {
+          "source_style": "loose",
+          "target_style": "tight",
+          "situation": "after_hero_raise",
+          "mean": 1.1587903883202746
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "situation": "opponent_first",
+          "mean": 0.42134546591985844
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "situation": "after_hero_call",
+          "mean": 0.16319489159734848
+        },
+        {
+          "source_style": "loose",
+          "target_style": "bluffer",
+          "situation": "after_hero_raise",
+          "mean": 0.37463469249310605
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "situation": "opponent_first",
+          "mean": 0.22284560549440185
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "situation": "after_hero_call",
+          "mean": 1.4211068274090153
+        },
+        {
+          "source_style": "loose",
+          "target_style": "random",
+          "situation": "after_hero_raise",
+          "mean": 0.047829145282398726
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "situation": "opponent_first",
+          "mean": 0.19307513690268216
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "situation": "after_hero_call",
+          "mean": 0.1584433363288565
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "tight",
+          "situation": "after_hero_raise",
+          "mean": 0.1861372652176612
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "situation": "opponent_first",
+          "mean": 0.15856744423943606
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "situation": "after_hero_call",
+          "mean": 0.10072358757363513
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "loose",
+          "situation": "after_hero_raise",
+          "mean": 0.13308098973034915
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "situation": "opponent_first",
+          "mean": 0.1083213507606573
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "situation": "after_hero_call",
+          "mean": 0.13016889307294296
+        },
+        {
+          "source_style": "bluffer",
+          "target_style": "random",
+          "situation": "after_hero_raise",
+          "mean": 0.059792254223545685
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "situation": "opponent_first",
+          "mean": -0.22454718296661885
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "situation": "after_hero_call",
+          "mean": 0.47754551647299026
+        },
+        {
+          "source_style": "random",
+          "target_style": "tight",
+          "situation": "after_hero_raise",
+          "mean": -0.3019010503609946
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "situation": "opponent_first",
+          "mean": 0.09780295985107375
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "situation": "after_hero_call",
+          "mean": 0.3907981352055954
+        },
+        {
+          "source_style": "random",
+          "target_style": "loose",
+          "situation": "after_hero_raise",
+          "mean": 0.10278803689061743
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "situation": "opponent_first",
+          "mean": -0.0696831606515827
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "situation": "after_hero_call",
+          "mean": 0.254199563900032
+        },
+        {
+          "source_style": "random",
+          "target_style": "bluffer",
+          "situation": "after_hero_raise",
+          "mean": -0.11372346091063364
+        }
+      ]
+    },
+    "magnitude_matched_random_rank_three": [
+      {
+        "seed": 32,
+        "matching_fitting_mean_squared_change": 10.532846759001906,
+        "primary_macro_target_cross_entropy_improvement": {
+          "mean": 0.028918859246918654,
+          "confidence_level": 0.95,
+          "lower_bound": 0.027199861128040504,
+          "upper_bound": 0.030720137969419702,
+          "repetitions": 1000
+        },
+        "by_situation": [
+          {
+            "situation": "opponent_first",
+            "mean": 0.001502091951727104
+          },
+          {
+            "situation": "after_hero_call",
+            "mean": 0.08213096441825148
+          },
+          {
+            "situation": "after_hero_raise",
+            "mean": 0.0031235213707773487
+          }
+        ],
+        "by_ordered_pair": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "mean": 0.02712179861250903
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "mean": 0.05069053242238447
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "mean": 0.27727757925465296
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "mean": -0.01703215418783898
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "mean": 0.035737556210447156
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "mean": 0.23326129637106388
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "mean": -0.07430241565392219
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "mean": -0.0653469508297012
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "mean": 0.16396185429109394
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "mean": -0.10736404675742574
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "mean": -0.1126391164862146
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "mean": -0.06433962228402504
+          }
+        ],
+        "all_cells": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.05011597895934007
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.03591257081673349
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.004663153938546478
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.03379817947344233
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.14665156358457906
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.028378145790867962
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.024359771440888644
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.8414332063960375
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.03396024007296724
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": -0.03991833005353001
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.0410180679131266
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.029839935403139665
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": -0.004459462272907281
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.10596125312510762
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.005710877779141132
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": -0.006406283467212709
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.6968624742100697
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.009327698370334616
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": -0.026101579563140413
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.22741861949898362
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.03061295210035745
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.010017684882932266
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.20996261515462553
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.0039040777825896764
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": -0.006571025231297861
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.501695113052244
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.0032385249476643164
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": -0.021447119740925173
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.32945156485297517
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.028806544321623086
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.003275225823981235
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.3395412861376183
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.0016512891450066478
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.0013620631691541537
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": -0.19555245460842446
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.0011715245871951995
+          }
+        ]
+      },
+      {
+        "seed": 33,
+        "matching_fitting_mean_squared_change": 10.532846759001908,
+        "primary_macro_target_cross_entropy_improvement": {
+          "mean": 0.008357124955349009,
+          "confidence_level": 0.95,
+          "lower_bound": 0.006718301701452608,
+          "upper_bound": 0.01003285217262122,
+          "repetitions": 1000
+        },
+        "by_situation": [
+          {
+            "situation": "opponent_first",
+            "mean": 0.01861789748336399
+          },
+          {
+            "situation": "after_hero_call",
+            "mean": -0.0054664208266524085
+          },
+          {
+            "situation": "after_hero_raise",
+            "mean": 0.011919898209335483
+          }
+        ],
+        "by_ordered_pair": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "mean": 0.035270792517679055
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "mean": 0.033026120007417385
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "mean": 0.18821127127069948
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "mean": 0.01869294481482023
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "mean": 0.06230306659205181
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "mean": 0.17193073318096033
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "mean": -0.09455262329623136
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "mean": -0.10237494644851464
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "mean": 0.09658001071801899
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "mean": -0.09932848962222868
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "mean": -0.15684310584358477
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "mean": -0.052630274426899604
+          }
+        ],
+        "all_cells": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.044274171700145075
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.03267176144568733
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.02886644440720477
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.006858875395830254
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.10954983621894593
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.017330351592524034
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.0032945141909268083
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.575732073110892
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.014392773489720416
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.06738890219737428
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.04768299921209875
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.03637293145918516
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.05627928410334008
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.10185971962747305
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.028770196045342276
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.02911308404765094
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.47020568494726367
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.016473430547966433
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.0021194032369409835
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.29792372987677856
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.012146456751143505
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.0013367193314232997
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.3273676581768592
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.018906099499891953
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": -0.0127884931978309
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.30886688857234235
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.006338363220454522
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.021997798074032106
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.3425471904030811
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.022563923462362964
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -0.00935746791720451
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.4724310465606186
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.0112591969470688
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.012897978637739446
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": -0.17653038961299716
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.005741587694558905
+          }
+        ]
+      },
+      {
+        "seed": 34,
+        "matching_fitting_mean_squared_change": 10.532846759001908,
+        "primary_macro_target_cross_entropy_improvement": {
+          "mean": 0.05137825821702249,
+          "confidence_level": 0.95,
+          "lower_bound": 0.05018252184968541,
+          "upper_bound": 0.05258271308701683,
+          "repetitions": 1000
+        },
+        "by_situation": [
+          {
+            "situation": "opponent_first",
+            "mean": 0.07717670410832801
+          },
+          {
+            "situation": "after_hero_call",
+            "mean": -0.0034897080711821515
+          },
+          {
+            "situation": "after_hero_raise",
+            "mean": 0.08044777861392162
+          }
+        ],
+        "by_ordered_pair": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "mean": 0.1666281302998891
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "mean": 0.01791141521525312
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "mean": 0.08643510520398989
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "mean": 0.14098193712518584
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "mean": 0.07373091564338038
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "mean": 0.18034868393189707
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "mean": -0.0401544500995703
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "mean": 0.05481282956925643
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "mean": 0.054541941012473776
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "mean": -0.08638344753015181
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "mean": 0.01211030299278418
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "mean": -0.044424264760117745
+          }
+        ],
+        "all_cells": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.2777856101400845
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.011931905972316498
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.2340306867318993
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.05270534740526301
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": -0.005899784649859135
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.006928682890355488
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.07276339529150462
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.16370172848825226
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.02284019183221283
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.1789695060394854
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.03871911572048709
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.2826954210565592
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.061537073027953346
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.06359553169978024
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.09606014220240758
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.05337966571938157
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.4031630966913817
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.08450328938492793
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.011681886056631358
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.19434631855066622
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.06220108219532396
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.13392348710663085
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.05626453548322945
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.08677953708436789
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.005766761838870667
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.17396188120171907
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.01610282000316842
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.005099735852774467
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.32463776528862487
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.060387686845395
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.08407576287089881
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.08935552834377603
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.041610674451229755
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": -0.011567782049542358
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": -0.12514378092635978
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.0034387686955489123
+          }
+        ]
+      },
+      {
+        "seed": 35,
+        "matching_fitting_mean_squared_change": 10.532846759001906,
+        "primary_macro_target_cross_entropy_improvement": {
+          "mean": 0.02870728639383899,
+          "confidence_level": 0.95,
+          "lower_bound": 0.025970983755110234,
+          "upper_bound": 0.03165971942700639,
+          "repetitions": 1000
+        },
+        "by_situation": [
+          {
+            "situation": "opponent_first",
+            "mean": 0.024385605965935375
+          },
+          {
+            "situation": "after_hero_call",
+            "mean": 0.02976759959256788
+          },
+          {
+            "situation": "after_hero_raise",
+            "mean": 0.03196865362301372
+          }
+        ],
+        "by_ordered_pair": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "mean": 0.04841792543661925
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "mean": 0.12165243502772925
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "mean": 0.28359210734510737
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "mean": 0.0027052422702803073
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "mean": 0.053253135107227456
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "mean": 0.18194114581336363
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "mean": -0.026056521665054132
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "mean": -0.12467154707282863
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "mean": 0.062219979753219266
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "mean": -0.06440688382719523
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "mean": -0.1446605091289374
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "mean": -0.04949907233346328
+          }
+        ],
+        "all_cells": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.025662213504929792
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.038822946077886826
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.08076861672704115
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.051966271785059255
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.2359693589690764
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.07702167432905209
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.039400405640775064
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.730446069302832
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.08092984709171515
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.014803718932167448
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.03753039293379273
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.030842400812466208
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": -0.011084153223985743
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.16289450736978017
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.007949051175887933
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": -0.004810966859633013
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.5453037350481377
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.005330669251586179
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.09428833923498546
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.229175778873385
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.05671787464323716
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.014572642580489788
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.40384161070170377
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.015254326902728096
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.008698255451459065
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.17990731095844015
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.0019456271502414013
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.05439680602303206
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.2638883962612213
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.01627093875660355
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.008864546537536827
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.45858358174682756
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.0157375078224785
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": -0.004130808015591535
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": -0.14311297209840834
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.0012534368863899618
+          }
+        ]
+      },
+      {
+        "seed": 36,
+        "matching_fitting_mean_squared_change": 10.532846759001908,
+        "primary_macro_target_cross_entropy_improvement": {
+          "mean": 0.017999663502408267,
+          "confidence_level": 0.95,
+          "lower_bound": 0.017191905988139907,
+          "upper_bound": 0.018756058903480276,
+          "repetitions": 1000
+        },
+        "by_situation": [
+          {
+            "situation": "opponent_first",
+            "mean": 0.009784829576472412
+          },
+          {
+            "situation": "after_hero_call",
+            "mean": 0.05866480228406567
+          },
+          {
+            "situation": "after_hero_raise",
+            "mean": -0.014450641353313268
+          }
+        ],
+        "by_ordered_pair": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "mean": -0.020299000392755142
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "mean": 0.016710824569127557
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "mean": 0.10576887684083125
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "mean": -0.009766743094382453
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "mean": 0.02529050913450132
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "mean": 0.07386157607163087
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "mean": -0.013600262063215704
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "mean": 0.017586704205950477
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "mean": 0.027983665448219203
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "mean": -0.002324083815628092
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "mean": -0.00942832664542024
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "mean": 0.0042122217700401995
+          }
+        ],
+        "all_cells": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.0036193659973427247
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.0008642018999804581
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.0636521652756277
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.005755192979644331
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.03598051766849981
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.00839676305923853
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": -0.007211947727246816
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.349290619830651
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.024772041580910464
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.003130304196302578
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.007870499663244924
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.024560033816205012
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.003884971857623999
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.03806608439262262
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.03392047115325734
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.005694317765931827
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.19094517386230683
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.02494523658665397
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.022427589202750793
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.018932232458401324
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.04429614293399658
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.05096715624024311
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.009384533550552786
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.007591577172944465
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.009968584352362484
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.1069906855891725
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.03300827359687738
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": -0.0003242870276211663
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.021385555867897536
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.014737591448634424
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.02929984413126273
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.024839375283747387
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.08242419935127084
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": -0.009793137050927657
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": -0.0024668728792407004
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.024896675240288955
+          }
+        ]
+      },
+      {
+        "seed": 37,
+        "matching_fitting_mean_squared_change": 10.532846759001908,
+        "primary_macro_target_cross_entropy_improvement": {
+          "mean": 0.00760131829284274,
+          "confidence_level": 0.95,
+          "lower_bound": 0.006545467116232346,
+          "upper_bound": 0.008714004556752052,
+          "repetitions": 1000
+        },
+        "by_situation": [
+          {
+            "situation": "opponent_first",
+            "mean": 0.00041313361480112276
+          },
+          {
+            "situation": "after_hero_call",
+            "mean": 0.005490669268045201
+          },
+          {
+            "situation": "after_hero_raise",
+            "mean": 0.016900151995681918
+          }
+        ],
+        "by_ordered_pair": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "mean": 0.04091038651240697
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "mean": 0.016886317123935447
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "mean": 0.14104387371479293
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "mean": -0.009341992172717285
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "mean": 0.02537135858448655
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "mean": 0.11874090027005656
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "mean": -0.034837496121376786
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "mean": -0.027680627181653008
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "mean": 0.08880446602455527
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "mean": -0.08847773177363659
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "mean": -0.11899934665398941
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "mean": -0.06120428881274772
+          }
+        ],
+        "all_cells": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -0.04745762203892894
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.003262862106011477
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.16692591947013838
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.019693915260053773
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.027733183873398296
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.003231852238354272
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": -0.019783136157479588
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.4046568678193486
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.03825788948250975
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.04848181822333247
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.01940829189431382
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.057099502847170504
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.07281123878583202
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.07831502528769856
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.07501218832007094
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.029981758462045347
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.39349457768374607
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.06725363533562177
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": -0.007392524215423061
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.10394835951019364
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.006828395361486355
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -0.05383636065891385
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.1507330129815195
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.12152749209547432
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": -0.023021467997400517
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.25250828709809997
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.036926578972966376
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.004984835813135737
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.2679072005577913
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.0025108305762541797
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -0.03987513735405605
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.3656442810125191
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.04852137840460694
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.02037028525541614
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": -0.18644162669542327
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.01754152499823602
+          }
+        ]
+      },
+      {
+        "seed": 38,
+        "matching_fitting_mean_squared_change": 10.532846759001908,
+        "primary_macro_target_cross_entropy_improvement": {
+          "mean": 0.03293803571474199,
+          "confidence_level": 0.95,
+          "lower_bound": 0.0315197556330737,
+          "upper_bound": 0.034221723682667946,
+          "repetitions": 1000
+        },
+        "by_situation": [
+          {
+            "situation": "opponent_first",
+            "mean": 0.05214732276421876
+          },
+          {
+            "situation": "after_hero_call",
+            "mean": 0.02966302940361895
+          },
+          {
+            "situation": "after_hero_raise",
+            "mean": 0.017003754976388258
+          }
+        ],
+        "by_ordered_pair": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "mean": 0.022570192485357563
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "mean": 0.01207781202160419
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "mean": 0.1155852936657679
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "mean": 0.1343982911647033
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "mean": 0.10851068287365517
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "mean": 0.20943922478831922
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "mean": -0.011056070051813504
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "mean": -0.08917721899249831
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "mean": 0.054369777838276456
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "mean": -0.01725453310724548
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "mean": -0.1254982997316454
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "mean": -0.01870872437757728
+          }
+        ],
+        "all_cells": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.11022838180750355
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.021360953104091543
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.06387875745552239
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.02575627614444168
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.07960995543908765
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.06913279551871676
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.019210432262818086
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.43418321813276495
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.10663776939827938
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.20890174712817913
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.03708289632889729
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.2313760226948281
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.11536646140974073
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.11654569617740827
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.09361989103381653
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.07436712795446264
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.49004410420450384
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.06390644220599122
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.03127390058758206
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.12720183460206477
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.0627597238590422
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -6.565208200927852e-05
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.21003642227167427
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.057429582623811384
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": -0.018132906905848355
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.22664476129968783
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.04540252087901012
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.05577488928083887
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.21352580063351226
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.10598731203093695
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -0.01535197853991428
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.3245542095628439
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.03658871109217799
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.018439194122830224
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": -0.10003117211512416
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.02546580485956209
+          }
+        ]
+      },
+      {
+        "seed": 39,
+        "matching_fitting_mean_squared_change": 10.532846759001906,
+        "primary_macro_target_cross_entropy_improvement": {
+          "mean": 0.02398061397849359,
+          "confidence_level": 0.95,
+          "lower_bound": 0.022956379976734977,
+          "upper_bound": 0.025020756836779477,
+          "repetitions": 1000
+        },
+        "by_situation": [
+          {
+            "situation": "opponent_first",
+            "mean": 0.014243457903312336
+          },
+          {
+            "situation": "after_hero_call",
+            "mean": 0.060635346414394796
+          },
+          {
+            "situation": "after_hero_raise",
+            "mean": -0.0029369623822263677
+          }
+        ],
+        "by_ordered_pair": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "mean": 0.07300391071689655
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "mean": 0.029250848362618913
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "mean": 0.12385531151623792
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "mean": -0.033292796362127154
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "mean": -0.018624870727875647
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "mean": 0.0746035231662719
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "mean": -0.025348495360548343
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "mean": 0.014076593222983614
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "mean": 0.06517158838745317
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "mean": -0.00951657956508636
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "mean": -0.005121578118695125
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "mean": -0.0002900874962064011
+          }
+        ],
+        "all_cells": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.022369877763311636
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.015038778046385697
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.1816030763409923
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": -0.000625883348615337
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.036297394141215966
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.0520810342952561
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.018963166045092586
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.24632754411119664
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.10627522439242455
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.05306861522987015
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.011413275210592266
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.14153372910565934
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.02476205259970488
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.04145241577169715
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.12208908055502897
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.007173273469139276
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.32416870635644784
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.1075314103267714
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.02763281959027404
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.023940418399288076
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.079737887272631
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -0.010642657683299117
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.03159056779662181
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.08446300514887177
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.0014583580645133067
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.1784271785793089
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.015629228518537323
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.03439050119001904
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.023875767100651115
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.039064472784627005
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -0.015572155326291505
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.0229407202973338
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.02314814126753993
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.007943527246029074
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": -0.0003271112290275753
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.008486678505620703
+          }
+        ]
+      },
+      {
+        "seed": 40,
+        "matching_fitting_mean_squared_change": 10.532846759001906,
+        "primary_macro_target_cross_entropy_improvement": {
+          "mean": -0.00943294414318273,
+          "confidence_level": 0.95,
+          "lower_bound": -0.012142823080823473,
+          "upper_bound": -0.006893772089792769,
+          "repetitions": 1000
+        },
+        "by_situation": [
+          {
+            "situation": "opponent_first",
+            "mean": 0.011889026469377237
+          },
+          {
+            "situation": "after_hero_call",
+            "mean": -0.0445259805884286
+          },
+          {
+            "situation": "after_hero_raise",
+            "mean": 0.004338121689503182
+          }
+        ],
+        "by_ordered_pair": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "mean": -0.0019123585277775609
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "mean": 0.05730381397698126
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "mean": 0.19901060231600645
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "mean": 0.02011682711779858
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "mean": 0.08294199020783412
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "mean": 0.19925685163264004
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "mean": -0.12927167259649566
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "mean": -0.16395696837134432
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "mean": 0.06113989110843382
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "mean": -0.17275623470337764
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "mean": -0.2141989757722682
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "mean": -0.05086909610662363
+          }
+        ],
+        "all_cells": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -0.032431910246465454
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.030291874214991434
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.0035970395518586636
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": -0.03312879488589374
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.22096130632363994
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.015921069506802422
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": -0.044348596019149776
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.6658604359342205
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.02448003296705142
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.1051454047541335
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.09588179359456059
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.051086870193822825
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.0543941496351127
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.1634864167650137
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.03094540422337596
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.03412031035312482
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.5427815082054
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.020868736339395226
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.039573832659432075
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.4325511826284931
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": 0.005162332179574086
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -0.017867430585554015
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.4661902345291404
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.007813239999338577
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": -0.0027561949639107377
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.19130328629933813
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.005127418010125912
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.05320113819958044
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.5705855961080291
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.000884246201684243
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": -0.025778602814810807
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.6099684418362711
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": -0.006849882665722753
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.012545011546927843
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": -0.1738193461072528
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.008667046240454085
+          }
+        ]
+      },
+      {
+        "seed": 41,
+        "matching_fitting_mean_squared_change": 10.532846759001904,
+        "primary_macro_target_cross_entropy_improvement": {
+          "mean": 0.051504952711757084,
+          "confidence_level": 0.95,
+          "lower_bound": 0.050268744571721626,
+          "upper_bound": 0.05270665839951813,
+          "repetitions": 1000
+        },
+        "by_situation": [
+          {
+            "situation": "opponent_first",
+            "mean": 0.07998523360207911
+          },
+          {
+            "situation": "after_hero_call",
+            "mean": 0.036238548749452475
+          },
+          {
+            "situation": "after_hero_raise",
+            "mean": 0.038291075783739664
+          }
+        ],
+        "by_ordered_pair": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "mean": 0.1961501992254369
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "mean": 0.06474204004119805
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "mean": 0.13983041560595824
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "mean": 0.057130880675822115
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "mean": -0.010031348041554514
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "mean": 0.03687917758199195
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "mean": -0.00895453235056226
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "mean": 0.05939006768882419
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "mean": 0.034413753975241664
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "mean": -0.015324976261148112
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "mean": 0.05290057435852072
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "mean": 0.010933180041356025
+          }
+        ],
+        "all_cells": [
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.20487773225764674
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.00432267307485076
+          },
+          {
+            "source_style": "tight",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.3792501923438132
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.04271567274393139
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.021563267847091946
+          },
+          {
+            "source_style": "tight",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": 0.1299471795325708
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.053825615409560955
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.20821770237036138
+          },
+          {
+            "source_style": "tight",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.15744792903795243
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.24803763477014285
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.00400376158779748
+          },
+          {
+            "source_style": "loose",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.07264123115487901
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": 0.0612104361178625
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.021851734291540803
+          },
+          {
+            "source_style": "loose",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.11315621453406685
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.05846320908772379
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.1221540301034977
+          },
+          {
+            "source_style": "loose",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": -0.06997970644524563
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.1009380015222791
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.0605095812144518
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.06729201735951407
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.07411861442409494
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": -0.04602763366550089
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.15007922230787854
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "opponent_first",
+            "mean": 0.014628745754385837
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_call",
+            "mean": 0.08455352095439972
+          },
+          {
+            "source_style": "bluffer",
+            "target_style": "random",
+            "situation": "after_hero_raise",
+            "mean": 0.004058995216939455
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "opponent_first",
+            "mean": 0.07952716620777171
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_call",
+            "mean": -0.044754931754370134
+          },
+          {
+            "source_style": "random",
+            "target_style": "tight",
+            "situation": "after_hero_raise",
+            "mean": -0.08074716323684591
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "opponent_first",
+            "mean": 0.02405538389813454
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_call",
+            "mean": 0.060912300783183944
+          },
+          {
+            "source_style": "random",
+            "target_style": "loose",
+            "situation": "after_hero_raise",
+            "mean": 0.07373403839424367
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "opponent_first",
+            "mean": -0.0025754089685849574
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_call",
+            "mean": 0.06658326379062371
+          },
+          {
+            "source_style": "random",
+            "target_style": "bluffer",
+            "situation": "after_hero_raise",
+            "mean": -0.031208314697970665
+          }
+        ]
+      }
+    ],
+    "same_style_prototype_patch": {
+      "mean_source_policy_cross_entropy_improvement": 0.011102372148622626
+    }
+  },
+  "paired_primary_comparisons": [
+    {
+      "condition": "shuffled_label_patch",
+      "mean": 0.1237271762958979,
+      "confidence_level": 0.95,
+      "lower_bound": 0.12233850977517079,
+      "upper_bound": 0.12512075059725178,
+      "repetitions": 1000
+    },
+    {
+      "condition": "magnitude_matched_random_seed32",
+      "mean": 0.36153782503864534,
+      "confidence_level": 0.95,
+      "lower_bound": 0.35635312531673397,
+      "upper_bound": 0.36606661292585,
+      "repetitions": 1000
+    },
+    {
+      "condition": "magnitude_matched_random_seed33",
+      "mean": 0.382099559330215,
+      "confidence_level": 0.95,
+      "lower_bound": 0.3768862150532164,
+      "upper_bound": 0.3868756641828654,
+      "repetitions": 1000
+    },
+    {
+      "condition": "magnitude_matched_random_seed34",
+      "mean": 0.3390784260685415,
+      "confidence_level": 0.95,
+      "lower_bound": 0.33503635120814873,
+      "upper_bound": 0.3432937900816743,
+      "repetitions": 1000
+    },
+    {
+      "condition": "magnitude_matched_random_seed35",
+      "mean": 0.36174939789172506,
+      "confidence_level": 0.95,
+      "lower_bound": 0.3564598950128002,
+      "upper_bound": 0.36650290084217846,
+      "repetitions": 1000
+    },
+    {
+      "condition": "magnitude_matched_random_seed36",
+      "mean": 0.37245702078315573,
+      "confidence_level": 0.95,
+      "lower_bound": 0.3677893973644476,
+      "upper_bound": 0.3775804909849178,
+      "repetitions": 1000
+    },
+    {
+      "condition": "magnitude_matched_random_seed37",
+      "mean": 0.38285536599272124,
+      "confidence_level": 0.95,
+      "lower_bound": 0.37815254031198287,
+      "upper_bound": 0.3873962485662751,
+      "repetitions": 1000
+    },
+    {
+      "condition": "magnitude_matched_random_seed38",
+      "mean": 0.357518648570822,
+      "confidence_level": 0.95,
+      "lower_bound": 0.35311517793161773,
+      "upper_bound": 0.3616645978016079,
+      "repetitions": 1000
+    },
+    {
+      "condition": "magnitude_matched_random_seed39",
+      "mean": 0.36647607030707047,
+      "confidence_level": 0.95,
+      "lower_bound": 0.36153770461636414,
+      "upper_bound": 0.3715066480826123,
+      "repetitions": 1000
+    },
+    {
+      "condition": "magnitude_matched_random_seed40",
+      "mean": 0.3998896284287467,
+      "confidence_level": 0.95,
+      "lower_bound": 0.39478750064060375,
+      "upper_bound": 0.40542828312700413,
+      "repetitions": 1000
+    },
+    {
+      "condition": "magnitude_matched_random_seed41",
+      "mean": 0.3389517315738069,
+      "confidence_level": 0.95,
+      "lower_bound": 0.334274312653552,
+      "upper_bound": 0.3430787915092034,
+      "repetitions": 1000
+    }
+  ],
+  "manipulation_check": {
+    "untouched_held_out_accuracy": 0.9603333333333334,
+    "untouched_mean_source_style_probability": 0.9485498070716858,
+    "true_patch_macro_target_probability_change": 0.9279383988282291,
+    "shuffled_patch_macro_target_probability_change": 0.29239287839056405,
+    "random_patch_macro_target_probability_changes": [
+      0.061886806198443126,
+      0.07113928306864119,
+      0.11462492722209741,
+      0.11288330606128422,
+      0.1561665529334533,
+      0.047569511621516354,
+      0.030571704064963248,
+      0.06433883340301749,
+      0.06603896602290284,
+      0.017612930930899922
+    ],
+    "true_patch_macro_target_classification_rate": 0.9602218893187214,
+    "shuffled_patch_macro_target_classification_rate": 0.31039246187079367,
+    "random_patch_macro_target_classification_rates": [
+      0.07500635140036772,
+      0.0856426374125482,
+      0.11995628159192728,
+      0.1272275984132926,
+      0.16753180831450992,
+      0.06225444932857413,
+      0.04544693440649473,
+      0.07242144093630014,
+      0.082123443897405,
+      0.027342969553397375
+    ]
+  },
+  "validation": {
+    "leace_rank": 3,
+    "reference_fitting_mean_squared_change": 10.532846759001906,
+    "maximum_hook_offline_difference": 1.4868440217696843e-05,
+    "maximum_retained_part_difference": 1.652011860642233e-13,
+    "internal_halves_disjoint": true,
+    "all_cells_nonempty": true,
+    "all_values_finite": true,
+    "hook_tolerance": 0.0001,
+    "numerical_tolerance": 1e-08
+  },
+  "decision": {
+    "true_patch_interval_above_zero": true,
+    "true_patch_positive_in_every_situation": true,
+    "true_patch_exceeds_shuffled_and_every_random_control": true,
+    "all_reciprocal_directions_reported": true,
+    "probe_shift_exceeds_controls": true,
+    "directional_style_component_evidence": true
+  },
+  "software": {
+    "python": "3.11.11",
+    "torch": "2.15.0",
+    "transformer_lens": "3.9.0",
+    "numpy": "2.4.6",
+    "scikit_learn": "1.9.1",
+    "concept_erasure": "0.2.4"
+  }
+}

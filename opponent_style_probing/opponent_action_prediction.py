@@ -11,6 +11,7 @@ from opponent_style_probing.hand20_style_probe import find_hand21_positions
 
 BLOCK4_RESIDUAL_HOOK = "blocks.4.hook_resid_post"
 OPPONENT_ACTIONS = ("O:fold", "O:check", "O:call", "O:raise")
+ACTION_SITUATIONS = ("opponent_first", "after_hero_call", "after_hero_raise")
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,148 @@ def find_next_opponent_targets(
         predictor_positions[session_index] = target_position - 1
         target_ids[session_index] = token_rows[session_index, target_position]
     return predictor_positions, target_ids
+
+
+def action_situation_ids(
+    token_rows: np.ndarray,
+    predictor_positions: np.ndarray,
+    hand_token_id: int,
+    hero_call_id: int,
+    hero_raise_id: int,
+) -> np.ndarray:
+    """Classify the complete visible prefix of the current hand."""
+
+    preceding_ids = token_rows[np.arange(len(token_rows)), predictor_positions]
+    token_to_situation = {
+        hand_token_id: 0,
+        hero_call_id: 1,
+        hero_raise_id: 2,
+    }
+    unexpected_ids = sorted(set(preceding_ids.tolist()) - set(token_to_situation))
+    if unexpected_ids:
+        raise ValueError(f"Unexpected predictor tokens: {unexpected_ids}")
+    return np.asarray([token_to_situation[int(token_id)] for token_id in preceding_ids], dtype=np.int64)
+
+
+def restricted_action_probabilities(
+    predictor_logits: np.ndarray,
+    opponent_action_ids: tuple[int, ...],
+) -> np.ndarray:
+    selected_logits = torch.from_numpy(predictor_logits[:, opponent_action_ids]).to(torch.float64)
+    probabilities = selected_logits.softmax(dim=1).numpy()
+    if not np.isfinite(probabilities).all():
+        raise ValueError("Opponent-action probabilities must be finite")
+    return probabilities
+
+
+def empirical_action_distributions(
+    target_ids: np.ndarray,
+    style_labels: np.ndarray,
+    situation_ids: np.ndarray,
+    reference_indices: np.ndarray,
+    opponent_action_ids: tuple[int, ...],
+    class_count: int,
+    situation_count: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    action_lookup = {action_id: action_index for action_index, action_id in enumerate(opponent_action_ids)}
+    action_indices = np.asarray([action_lookup[int(target_id)] for target_id in target_ids])
+    counts = np.zeros((class_count, situation_count, len(opponent_action_ids)), dtype=np.int64)
+    for session_index in reference_indices:
+        counts[
+            int(style_labels[session_index]),
+            int(situation_ids[session_index]),
+            int(action_indices[session_index]),
+        ] += 1
+    cell_totals = counts.sum(axis=2, keepdims=True)
+    if np.any(cell_totals == 0):
+        raise ValueError("Every style-by-situation reference cell must be nonempty")
+    return counts / cell_totals, counts
+
+
+def target_policy_cross_entropies(
+    model_probabilities: np.ndarray,
+    target_distributions: np.ndarray,
+) -> np.ndarray:
+    if model_probabilities.shape != target_distributions.shape:
+        raise ValueError("Model and target distributions must have matching shapes")
+    if np.any(model_probabilities <= 0):
+        raise ValueError("Model probabilities must be positive")
+    return -np.sum(target_distributions * np.log(model_probabilities), axis=-1)
+
+
+def cross_style_situation_means(
+    values: np.ndarray,
+    source_labels: np.ndarray,
+    situation_ids: np.ndarray,
+    situation_count: int,
+) -> np.ndarray:
+    class_count = values.shape[0]
+    means = np.full((class_count, class_count, situation_count), np.nan, dtype=np.float64)
+    for source_style_id in range(class_count):
+        for target_style_id in range(class_count):
+            if source_style_id == target_style_id:
+                continue
+            for situation_id in range(situation_count):
+                selected = (source_labels == source_style_id) & (
+                    situation_ids == situation_id
+                )
+                if not np.any(selected):
+                    raise ValueError("Every held-out source-by-situation cell must be nonempty")
+                means[source_style_id, target_style_id, situation_id] = values[
+                    target_style_id, selected
+                ].mean()
+    return means
+
+
+def equal_cross_style_situation_mean(
+    values: np.ndarray,
+    source_labels: np.ndarray,
+    situation_ids: np.ndarray,
+    situation_count: int,
+) -> float:
+    means = cross_style_situation_means(
+        values, source_labels, situation_ids, situation_count
+    )
+    return float(np.nanmean(means))
+
+
+def stratified_cross_style_interval(
+    values: np.ndarray,
+    source_labels: np.ndarray,
+    situation_ids: np.ndarray,
+    situation_count: int,
+    repetitions: int,
+    random_seed: int,
+) -> dict[str, float | int]:
+    observed = equal_cross_style_situation_mean(
+        values, source_labels, situation_ids, situation_count
+    )
+    random_generator = np.random.default_rng(random_seed)
+    strata = [
+        np.flatnonzero((source_labels == source_style_id) & (situation_ids == situation_id))
+        for source_style_id in range(values.shape[0])
+        for situation_id in range(situation_count)
+    ]
+    sampled_values = np.empty(repetitions, dtype=np.float64)
+    for repetition_index in range(repetitions):
+        sampled_indices = np.concatenate([
+            random_generator.choice(stratum, size=len(stratum), replace=True)
+            for stratum in strata
+        ])
+        sampled_values[repetition_index] = equal_cross_style_situation_mean(
+            values[:, sampled_indices],
+            source_labels[sampled_indices],
+            situation_ids[sampled_indices],
+            situation_count,
+        )
+    lower_bound, upper_bound = np.quantile(sampled_values, [0.025, 0.975])
+    return {
+        "mean": observed,
+        "confidence_level": 0.95,
+        "lower_bound": float(lower_bound),
+        "upper_bound": float(upper_bound),
+        "repetitions": repetitions,
+    }
 
 
 def extract_predictor_states_and_logits(
